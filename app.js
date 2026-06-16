@@ -1,5 +1,6 @@
 let gameSeq=[];
 let userSeq=[];
+let highScore = 0;
 
 let btns=["yellow","red","purple","green"];
 
@@ -58,8 +59,15 @@ function checkAns(idx){
             setTimeout(levelUp,1000);
         }
     }else{
-        h2.innerHTML=`Game Over! Your score was <b> ${level}</b> Press any key to start `;
+
+        if(level > highScore){
+            highScore = level;
+        }
+
+        h2.innerHTML = `Game Over! Score: <b>${level}</b> | High Score: <b>${highScore}</b><br>Press any key to start`;
+
         document.querySelector("body").style.backgroundColor="red";
+        
         setTimeout(function(){
             document.querySelector("body").style.backgroundColor="white";
         },1000);
